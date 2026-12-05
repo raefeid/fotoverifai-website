@@ -1,0 +1,101 @@
+/* FotoVerifai: shared site header and footer for pages that do NOT load styles.css.
+   Today that is the pricing page (pricing.html, ar/pricing.html), which has its own light theme in pricing.css.
+   These rules mirror the "Buttons", "Header" and "Footer" parts of styles.css. If you restyle the header or
+   footer there, make the same change here. The markup itself comes from js/site.js on every page. */
+
+@font-face { font-family: "Caros"; src: url("../fonts/Caros-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caros"; src: url("../fonts/Caros-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Caros"; src: url("../fonts/Caros-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+.site-header, .site-footer {
+  --navy: #243144; --navy-900: #172131; --green: #00c57e;
+  --font: "Caros", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --container: 1200px; --gutter: 24px; --header-h: 72px;
+  font-family: var(--font); font-size: 17px; line-height: 1.6;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.site-header *, .site-header *::before, .site-header *::after,
+.site-footer *, .site-footer *::before, .site-footer *::after { box-sizing: border-box; }
+.site-header a, .site-footer a { color: inherit; text-decoration: none; }
+.site-header img, .site-header svg, .site-footer img, .site-footer svg { display: block; max-width: 100%; }
+.site-header button { font: inherit; color: inherit; cursor: pointer; }
+.site-header :focus-visible, .site-footer :focus-visible { outline: 2px solid #00a063; outline-offset: 3px; border-radius: 4px; }
+.site-header .container, .site-footer .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.site-header .ltr, .site-footer .ltr { direction: ltr; unicode-bidi: embed; }
+
+/* ---------- Buttons (header only) ---------- */
+.site-header .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding-inline: 22px; border-radius: 999px; border: 1px solid transparent;
+  font-weight: 600; font-size: 16px; white-space: nowrap;
+  transition: background .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+.site-header .btn:active { transform: translateY(1px); }
+.site-header .btn-primary { background: var(--green); color: var(--navy-900); }
+.site-header .btn-primary:hover { background: #1bd38f; box-shadow: 0 8px 24px -8px rgba(0,197,126,.55); }
+.site-header .btn-sm { height: 40px; padding-inline: 18px; font-size: 15px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 50; height: var(--header-h);
+  background: rgba(255, 255, 255, .97);
+  backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
+  color-scheme: light; --bg: #f7f7f4; --surface: #ffffff; --surface-2: #fbfbf9; --ink: #243144; --muted: #5b6577;
+  --subtle: #8a93a3; --line: #e3e5e9; --line-strong: #cfd3da; --green-600: #00a063;
+  color: var(--ink); border-bottom: 1px solid var(--line);
+}
+.header-inner { height: 100%; display: flex; align-items: center; gap: 32px; }
+.site-header .brand img { height: 30px; width: auto; }
+.site-header .nav { display: flex; align-items: center; gap: 4px; margin-inline-start: 8px; }
+.site-header .nav > a {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding-inline: 14px;
+  border-radius: 999px; font-size: 15.5px; font-weight: 500; color: var(--muted); background: none; border: 0;
+  white-space: nowrap; transition: background .2s, color .2s;
+}
+.site-header .nav > a:hover, .site-header .nav > a[aria-current="page"] { background: rgba(36,49,68,.07); color: var(--ink); }
+.header-actions { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
+.lang-switch { font-size: 15px; font-weight: 500; padding-inline: 12px; height: 40px; display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; color: var(--muted); }
+.lang-switch:hover { background: rgba(36,49,68,.07); color: var(--ink); }
+.menu-toggle { display: none; width: 44px; height: 44px; padding: 0; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); align-items: center; justify-content: center; }
+.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; position: relative; transition: transform .2s, background .2s; }
+.menu-toggle span::before, .menu-toggle span::after { content: ""; position: absolute; inset-inline-start: 0; }
+.menu-toggle span::before { top: -6px; } .menu-toggle span::after { top: 6px; }
+.nav-open .menu-toggle span { background: transparent; }
+.nav-open .menu-toggle span::before { transform: translateY(6px) rotate(45deg); }
+.nav-open .menu-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 1024px) {
+  .menu-toggle { display: inline-flex; }
+  .site-header .nav {
+    position: fixed; inset: var(--header-h) 0 auto 0; height: calc(100vh - var(--header-h)); height: calc(100dvh - var(--header-h)); margin: 0; padding: 16px var(--gutter) 32px;
+    flex-direction: column; align-items: stretch; gap: 2px; background: var(--bg); overflow-y: auto;
+    opacity: 0; visibility: hidden; transform: translateY(-8px); transition: all .2s;
+  }
+  .nav-open .site-header .nav { opacity: 1; visibility: visible; transform: none; }
+  .site-header .nav > a { height: 52px; font-size: 18px; border-radius: 10px; width: 100%; justify-content: space-between; }
+  .header-actions .btn { display: none; }
+  .site-header .nav .btn-mobile { display: inline-flex; margin-top: 16px; height: 52px; justify-content: center; background: var(--green); color: var(--navy-900); }
+}
+@media (min-width: 1025px) { .site-header .nav .btn-mobile { display: none; } }
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .header-inner { gap: 16px; }
+  .site-header .nav { margin-inline-start: 0; gap: 0; }
+  .site-header .nav > a { padding-inline: 11px; font-size: 15px; }
+  .lang-switch { padding-inline: 8px; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--navy); border-top: 1px solid #222e42; color: rgba(255,255,255,.72); padding-block: 72px 32px; }
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.4fr; gap: 40px; }
+.footer-brand img { height: 30px; width: auto; margin-bottom: 18px; }
+.footer-brand p { max-width: 300px; font-size: 15px; margin: 0; }
+.site-footer h4 { margin: 0 0 16px; color: #fff; font-size: 14px; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+html[lang="ar"] .site-footer h4 { letter-spacing: 0; line-height: 1.3; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; }
+.site-footer a:hover { color: var(--green); }
+.footer-bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; }
+.socials { display: flex; gap: 8px; }
+.socials a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.15); display: grid; place-items: center; transition: all .2s; }
+.socials a:hover { border-color: var(--green); color: var(--green); }
+@media (max-width: 860px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }

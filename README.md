@@ -1,0 +1,47 @@
+# FotoVerifai website
+
+The site lives in `website/`. It is plain HTML, CSS and JavaScript: there is no build step, so what is in the folder is what gets served.
+
+The three files next to this README (`FotoVerifai-Pricing.html`, `fotoverifai-hero-visual-claude.html`, `FotoVerifai-illustration.mp4`) are the originals the pricing page, hero visual and illustration video were built from. The site does not load them.
+
+`use-case-original.mp4` is the uncompressed 57 MB original of the "See FotoVerifai in action" video. The site uses the 7.5 MB version in `website/video/use-case.mp4`; the original is kept only as a backup and can be deleted. It is left out of the GitHub repository (see `.gitignore`) because of its size, so it exists only on the computer the site was built on.
+
+## Preview it
+
+```bash
+python3 -m http.server 4173 --directory website
+```
+
+Then open http://localhost:4173/.
+
+## Publish it
+
+Upload the contents of `website/` as the site root. On Vercel, set the project's Root Directory to `website`; no framework or build command is needed.
+
+## Where things are
+
+| What | Where |
+| --- | --- |
+| English pages | `website/*.html` |
+| Arabic pages (same names) | `website/ar/*.html` |
+| Header, footer, menu, scroll animations | `website/js/site.js` (injected on every page) |
+| Main styles (every page except pricing) | `website/css/styles.css` |
+| Pricing page styles and logic | `website/css/pricing.css`, `website/js/pricing-page.js` |
+| Header and footer styles for the pricing page | `website/css/site-chrome.css` |
+| Hero animation | `website/css/hero-visual.css`, `website/js/hero-visual.js` |
+| "One application. All its documents. One price." demo | `website/css/case-demo.css`, `website/js/case-demo.js` |
+| Videos and their poster images | `website/video/` |
+
+## Things to know before editing
+
+- **Every change has two homes.** Each English page has an Arabic twin in `website/ar/`. Edit both.
+- **Prices** are written in `website/pricing.html` and `website/ar/pricing.html` as `data-usd-cents="5000"` (the monthly price in US cents). The page works out other currencies and the yearly price from that number, so change it there and nowhere else. The price table in the FAQ uses the same attribute.
+- **Yearly view**: with Yearly selected, a price marked `data-per-year` is shown for the full year (12 × the discounted monthly price); prices without it stay per month. `data-yearly-only` and `data-monthly-only` show a piece of text in one mode only. The cost calculator follows the same switch: with Yearly selected its total and every line are for the 12 months, with the monthly instalment on its own line. The markers are listed at the top of `website/js/pricing-page.js`.
+- **Plan cards are deliberately compact** (tight spacing, slightly smaller type) so the heading, switches and all three cards fit in one screen on a laptop. The sizes are the `.plan…`, `.price`, `.meter` and `.benefits` rules near the top of `website/css/pricing.css`; phones keep larger type in the `max-width: 760px` block.
+- **The navy band at the top of the pricing page is deliberately slim** (about 140px tall on a laptop, about 165px on a phone) so the plan board starts high on the screen. Its sizes are the `.hero…` rules near the top of `website/css/pricing.css`; the illustration's size is the `width` on `.hero-art`. On phones the label sits on its own line and the illustration sits beside the title and intro (the `max-width: 520px` block).
+- **Pricing colours** are the same navy and green as the rest of the site, written out in `website/css/pricing.css` (the page does not share variables with `styles.css`). The top band uses `#0b1220`, the background of the other pages' heroes. If the site palette changes, change it there too.
+- **Yearly discount**: `YEARLY_DISCOUNT_PERCENT` at the top of `website/js/pricing-page.js`. The "Save 20%" and "20% off" labels and the yearly-plan FAQ answer in both pricing pages are plain text, so update them too if the percentage changes.
+- **Currencies**: the pricing page fetches live rates from open.er-api.com and falls back to the rates bundled in `pricing-page.js` if that fails.
+- **The pricing page does not load `styles.css`.** It has its own light design. Its header and footer are styled by `site-chrome.css`, which repeats the header and footer rules from `styles.css`. If you restyle the header or footer, change both files.
+- **Cache tags**: CSS and JS links end in `?v=20261205a` and the like. After changing a CSS or JS file, change that tag on the pages that load it so returning visitors get the new version.
+- **Section order on the home page**: hero, client logos, numbers, illustration video ("Two documents. Two languages. One verified transaction."), "How FotoVerifai works", explainer video ("See FotoVerifai in action"), "Built for Arabic and English documents", live demo ("See a transaction verified, step by step"), "Sectors we serve", "Designed for large enterprises and government", "One application. All its documents. One price.", closing call to action. Each is one `<section>` in `index.html`, so moving one is a cut and paste (in both languages).

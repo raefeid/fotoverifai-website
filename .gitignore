@@ -1,0 +1,8 @@
+# macOS folder metadata
+.DS_Store
+
+# Uncompressed original of the "See FotoVerifai in action" video (57 MB). The site uses website/video/use-case.mp4.
+/use-case-original.mp4
+
+# Local deployment link created by the Vercel command-line tool
+.vercel/
