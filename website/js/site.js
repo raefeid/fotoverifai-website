@@ -117,7 +117,7 @@
             '<li><a href="our-solution.html">' + T.solution + "</a></li>" +
             '<li><a href="use-cases.html">' + T.useCases + "</a></li>" +
             '<li><a href="pricing.html">' + T.pricing + "</a></li>" +
-            '<li><a href="index.html#demo">' + T.liveDemo + "</a></li>" +
+            '<li><a href="live-demo.html">' + T.liveDemo + "</a></li>" +
           "</ul></div>" +
           "<div><h4>" + T.company + "</h4><ul>" +
             '<li><a href="about.html">' + T.about + "</a></li>" +

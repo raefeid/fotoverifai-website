@@ -36,12 +36,12 @@ To host it somewhere else, upload the contents of `website/` as the site root. O
 | Header and footer styles for the pricing page | `website/css/site-chrome.css` |
 | Hero animation | `website/css/hero-visual.css`, `website/js/hero-visual.js` |
 | "One application. All its documents. One price." demo | `website/css/case-demo.css`, `website/js/case-demo.js` |
-| Live demo prototype (`live-demo.html`, not linked from the menu yet) | `website/css/live-demo.css`, `website/js/live-demo*.js` |
+| Live demo prototype (`live-demo.html`) | `website/css/live-demo.css`, `website/js/live-demo*.js` |
 | Videos and their poster images | `website/video/` |
 
 ## Live demo prototype
 
-`website/live-demo.html` (Arabic: `website/ar/live-demo.html`) is a clickable prototype of the planned live demo. It is scripted: no engine is connected, nothing is uploaded or sent, and progress is kept only in the visitor's browser tab. The pages carry `noindex` and nothing on the site links to them yet.
+`website/live-demo.html` (Arabic: `website/ar/live-demo.html`) is a clickable prototype of the planned live demo. It is scripted: no engine is connected, nothing is uploaded or sent, and progress is kept only in the visitor's browser tab. The home page's "Try the live demo" button and the footer's "Live demo" link (in `site.js`) open it; the pages carry `noindex`, so search engines skip them.
 
 - **Three levels, one per plan**: Information Extraction (`#/x`), Document Understanding (`#/u`), Transaction Processing & Audit (`#/t`), then a summary (`#/done`). Each level runs a sample, lets the visitor change one thing, then lets them try it.
 - **Sample data**: `website/js/live-demo-data.js`. Four sectors (Government, Banking, Real estate, Finance teams), each with one packet of documents, its rules and its planted problems. The sample documents are drawn in HTML from this data, so changing a value there changes the page, the extracted field and the highlight together. Telecom and Insurance are listed as "Coming next" and have no data.
