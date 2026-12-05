@@ -36,7 +36,19 @@ To host it somewhere else, upload the contents of `website/` as the site root. O
 | Header and footer styles for the pricing page | `website/css/site-chrome.css` |
 | Hero animation | `website/css/hero-visual.css`, `website/js/hero-visual.js` |
 | "One application. All its documents. One price." demo | `website/css/case-demo.css`, `website/js/case-demo.js` |
+| Live demo prototype (`live-demo.html`, not linked from the menu yet) | `website/css/live-demo.css`, `website/js/live-demo*.js` |
 | Videos and their poster images | `website/video/` |
+
+## Live demo prototype
+
+`website/live-demo.html` (Arabic: `website/ar/live-demo.html`) is a clickable prototype of the planned live demo. It is scripted: no engine is connected, nothing is uploaded or sent, and progress is kept only in the visitor's browser tab. The pages carry `noindex` and nothing on the site links to them yet.
+
+- **Three levels, one per plan**: Information Extraction (`#/x`), Document Understanding (`#/u`), Transaction Processing & Audit (`#/t`), then a summary (`#/done`). Each level runs a sample, lets the visitor change one thing, then lets them try it.
+- **Sample data**: `website/js/live-demo-data.js`. Four sectors (Government, Banking, Real estate, Finance teams), each with one packet of documents, its rules and its planted problems. The sample documents are drawn in HTML from this data, so changing a value there changes the page, the extracted field and the highlight together. Telecom and Insurance are listed as "Coming next" and have no data.
+- **Placeholders to replace**: the gallery of trained document types (`GALLERY`, 51 invented entries), the upload privacy sentence, and the API requests shown in Developer view (`api.example.com`).
+- **Code**: `live-demo.js` is the shell (level bar, sample-document renderer, guided tour, developer view, summary); `live-demo-x.js` is level 1; `live-demo-ut.js` is levels 2 and 3 and must load last because it starts the app.
+- **Presenter mode**: add `?presenter=1` to the address to unlock every step and lift the upload limit (`?presenter=0` turns it off). `?sector=banking` (or `government`, `real-estate`, `finance`) opens a sector directly.
+- **Request a demo**: the summary links to `request-demo.html?sector=…`, and `site.js` pre-selects that sector in the form.
 
 ## Things to know before editing
 

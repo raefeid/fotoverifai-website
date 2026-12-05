@@ -368,6 +368,14 @@
         .then(function () { btn.disabled = false; btn.textContent = btnLabel; });
     });
   });
+
+  /* The live demo links here with ?sector=<English option text>; pre-select it in both languages. */
+  var sectorSelect = document.querySelector('select[name="Sector"]');
+  var sectorWanted = new URLSearchParams(location.search).get("sector");
+  if (sectorSelect && sectorWanted) {
+    var sectorAt = ["Government entity", "Real estate", "Banking & financial services", "Insurance", "Telecom", "Utilities", "Retail", "FMCG", "Other"].indexOf(sectorWanted);
+    if (sectorAt >= 0 && sectorSelect.options[sectorAt + 1]) sectorSelect.selectedIndex = sectorAt + 1;
+  }
 })();
 
 /* ---------- Transaction setup steps (Our solution) ---------- */
