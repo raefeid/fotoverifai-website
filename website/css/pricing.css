@@ -49,42 +49,42 @@ button, summary { cursor: pointer; }
    laptop: tight spacing and slightly smaller type than the rest of the page. The scroll margin puts the
    heading just under the sticky header and section bar when "Plans" is clicked. */
 .plan-section { padding-top: 20px; scroll-margin-top: 122px; }
-.section-head { display: flex; gap: 18px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.section-head h2 { font-size: clamp(1.55rem, 2.3vw, 2rem); }
+.section-head { display: flex; gap: 18px; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+.section-head h2 { font-size: clamp(1.7rem, 2.5vw, 2.2rem); }
 h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.12; font-weight: 625; letter-spacing: -.052em; }
 .currency { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; color: #5b6577; white-space: nowrap; }
 .currency .ic { width: 16px; height: 16px; color: #5b6577; }
 .currency i { font-size: .8rem; color: #8a93a3; font-style: normal; }
-.plans-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
-.plan { display: grid; grid-template-rows: subgrid; grid-row: span 7; row-gap: 0; padding: 16px 20px 16px; background: #fff; border: 1px solid #e3e5e9; border-radius: 13px; }
-.plan-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; }
-.plan-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: #243144; background: #eef0f3; }
-.plan-icon .ic { width: 20px; height: 20px; }
+.plans-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+.plan { display: grid; grid-template-rows: subgrid; grid-row: span 7; row-gap: 0; padding: 18px 21px 18px; background: #fff; border: 1px solid #e3e5e9; border-radius: 13px; }
+.plan-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.plan-icon { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 9px; color: #243144; background: #eef0f3; }
+.plan-icon .ic { width: 22px; height: 22px; }
 .plan-understand .plan-icon { color: #243144; background: #eef0f3; }
-.plan-audit { background: #fff; border: 1.5px solid #00c57e; padding: 15.5px 19.5px 15.5px; box-shadow: 0 18px 36px -22px rgba(0, 197, 126, .55); }
+.plan-audit { background: #fff; border: 1.5px solid #00c57e; padding: 17.5px 20.5px 17.5px; box-shadow: 0 18px 36px -22px rgba(0, 197, 126, .55); }
 .plan-audit .plan-icon { color: #00a063; background: #e8f9f1; }
-.flag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 30px; color: #007f4e; background: #e8f9f1; font-size: .74rem; font-weight: 650; line-height: 1.15; }
+.flag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 30px; color: #007f4e; background: #e8f9f1; font-size: .78rem; font-weight: 650; line-height: 1.15; }
 .flag-common { background: #eef0f3; color: #34445c; }
-.flag .ic { width: 12px; height: 12px; }
-.plan h3 { font-size: clamp(1.2rem, 1.62vw, 1.45rem); font-weight: 640; line-height: 1.1; letter-spacing: -.04em; }
-.plan-blurb { color: var(--soft-ink); font-size: .86rem; line-height: 1.42; margin: 5px 0 10px; }
-.price { display: flex; align-items: baseline; gap: 6px; }
-.price strong { font-size: clamp(1.95rem, 2.75vw, 2.6rem); line-height: 1; letter-spacing: -.065em; font-weight: 620; }
-.price span { color: #5b6577; font-size: .84rem; }
-.meter { display: flex; flex-flow: column; align-items: start; gap: 2px; margin: 7px 0 11px; }
-.meter b { font-size: .86rem; line-height: 1.38; font-weight: 600; margin-bottom: 1px; }
-.meter span { font-size: .79rem; line-height: 1.36; color: #5b6577; }
-.plan-action { align-self: end; height: 36px; gap: 7px; color: var(--ink); background: #fff; border: 1px solid #cfd3da; border-radius: 6px; font-size: .86rem; }
-.plan-action .ic { width: 15px; height: 15px; }
+.flag .ic { width: 13px; height: 13px; }
+.plan h3 { font-size: clamp(1.32rem, 1.78vw, 1.6rem); font-weight: 640; line-height: 1.1; letter-spacing: -.04em; }
+.plan-blurb { color: var(--soft-ink); font-size: .945rem; line-height: 1.44; margin: 6px 0 11px; }
+.price { display: flex; align-items: baseline; gap: 7px; }
+.price strong { font-size: clamp(2.15rem, 3.02vw, 2.86rem); line-height: 1; letter-spacing: -.065em; font-weight: 620; }
+.price span { color: #5b6577; font-size: .92rem; }
+.meter { display: flex; flex-flow: column; align-items: start; gap: 2px; margin: 8px 0 12px; }
+.meter b { font-size: .92rem; line-height: 1.38; font-weight: 600; margin-bottom: 1px; }
+.meter span { font-size: .83rem; line-height: 1.36; color: #5b6577; }
+.plan-action { align-self: end; height: 40px; gap: 8px; color: var(--ink); background: #fff; border: 1px solid #cfd3da; border-radius: 6px; font-size: .92rem; }
+.plan-action .ic { width: 16px; height: 16px; }
 .plan-action:hover { background: #f1f2f4; border-color: #8a93a3; }
 .plan-audit .plan-action { color: #172131; background: #00c57e; border-color: #00c57e; }
 .plan-audit .plan-action:hover { background: #1bd38f; border-color: #1bd38f; }
-.benefits { border-top: 1px solid var(--line); padding-top: 11px; margin-top: 12px; }
+.benefits { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 13px; }
 .plan-audit .benefits { border-color: #e3e5e9; }
-.benefits h4 { font-size: .82rem; line-height: 1.35; font-weight: 650; }
-.benefits ul { margin-top: 7px; list-style: none; padding: 0; display: grid; gap: 4px; }
-.benefits li { display: flex; align-items: flex-start; gap: 7px; font-size: .83rem; line-height: 1.36; color: #34445c; }
-.benefits li .ic { flex: none; width: 15px; height: 16px; margin-top: 1px; color: #00a063; stroke-width: 2.4; }
+.benefits h4 { font-size: .875rem; line-height: 1.35; font-weight: 650; }
+.benefits ul { margin-top: 8px; list-style: none; padding: 0; display: grid; gap: 6px; }
+.benefits li { display: flex; align-items: flex-start; gap: 7px; font-size: .87rem; line-height: 1.38; color: #34445c; }
+.benefits li .ic { flex: none; width: 16px; height: 17px; margin-top: 1px; color: #00a063; stroke-width: 2.4; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 table { width: 100%; border-collapse: collapse; font-size: .93rem; line-height: 1.4; }
@@ -819,16 +819,16 @@ tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; 
 .fv-estimate .bill-controls input:checked + span em { background: rgba(23, 33, 49, .16); color: #172131; }
 /* Yearly plan on the cards: last year's-worth at the monthly rate crossed out on its own line, the yearly
    price below it, then what that comes to per month and the commitment */
-.plan .price .price-was { flex-basis: 100%; margin-bottom: 2px; color: #8a93a3; font-size: 1rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; text-decoration-thickness: 1.5px; }
-.plan .price > .bill-note { flex-basis: 100%; margin-top: 5px; color: #007f4e; font-size: .78rem; font-weight: 600; line-height: 1.36; white-space: normal; }
+.plan .price .price-was { flex-basis: 100%; margin-bottom: 2px; color: #8a93a3; font-size: 1.1rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; text-decoration-thickness: 1.5px; }
+.plan .price > .bill-note { flex-basis: 100%; margin-top: 6px; color: #007f4e; font-size: .83rem; font-weight: 600; line-height: 1.36; white-space: normal; }
 .plan .price [hidden] { display: none; }
 .plan .price > .bill-note span, .meter b span { color: inherit; font: inherit; }
 [data-yearly-only][hidden], [data-monthly-only][hidden] { display: none !important; }
 @media (max-width: 760px) { .plan .price > .bill-note { font-size: .83rem; } }
 /* Billing and currency switches in the plan heading are a little smaller where a mouse is the norm */
 @media (min-width: 761px) {
-  .section-head .fx-controls legend { margin-bottom: 4px; font-size: .8rem; }
-  .section-head .fx-options span { min-height: 30px; font-size: .86rem; }
+  .section-head .fx-controls legend { margin-bottom: 5px; font-size: .875rem; }
+  .section-head .fx-options span { min-height: 33px; font-size: .925rem; }
 }
 
 /* ---------- Right-to-left (ar/pricing.html) ---------- */
