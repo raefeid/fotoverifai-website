@@ -203,8 +203,20 @@ p { margin: 0; }
 .st-pass { background: var(--green-50); color: var(--green-600); }
 .st-flag { background: var(--amber-50); color: var(--amber); }
 .st-fail { background: var(--red-50); color: var(--red); }
+/* Size of the animation. On laptops and desktops the text column is only as wide as its longest line
+   needs; the animation takes the rest of the row and also reaches past the page margin (--hero-bleed)
+   on screens wider than the page. That makes it about 15% larger than an even split on small laptops
+   and 25% larger from about 1350px wide. On short screens its height is capped so the hero does not
+   outgrow the screen. */
+@media (min-width: 961px) {
+  .hero-grid { grid-template-columns: clamp(456px, calc(45vw - 16px), 552px) minmax(0, 1fr); column-gap: clamp(24px, calc(7.9vw - 57px), 40px); }
+  .hero-visual { --hero-bleed: clamp(10px, calc(50vw - 596px), 81px); }
+  .hero-visual .fv-vis { width: calc(100% + var(--hero-bleed)); max-width: max(594px, calc((100vh - 264px) * 1.143)); margin-right: calc(-1 * var(--hero-bleed)); }
+  /* The animation is always laid out left-to-right inside, so its outer side is set per page direction */
+  [dir="rtl"] .hero-visual .fv-vis { margin-right: 0; margin-left: calc(-1 * var(--hero-bleed)); }
+}
 /* Below 960px the hero is one column: the animation sits under the buttons, centred. */
-@media (max-width: 960px) { .hero-visual .fv-vis { max-width: 520px; } }
+@media (max-width: 960px) { .hero-visual .fv-vis { max-width: 640px; } }
 
 /* ---------- Logo strip ---------- */
 .logos { padding-block: 40px; }
