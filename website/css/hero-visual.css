@@ -5,9 +5,10 @@
 .fv-vis *{box-sizing:border-box;margin:0}
 @media (prefers-reduced-motion:reduce){.fv-vis *,.fv-vis *::before,.fv-vis *::after{animation:none!important;transition:none!important}}
 .fv-vis{position:relative;z-index:2;width:100%;max-width:760px;justify-self:center;aspect-ratio:640/560}
-.fv-vis .fv-scene{position:absolute;left:0;top:0;width:640px;height:560px;transform-origin:0 0;transition:opacity .6s}
-.fv-vis .fv-scene.out{opacity:0}
-.fv-vis .rst,.fv-vis .rst *{transition:none!important;animation:none!important}
+.fv-vis .fv-scene{position:absolute;left:0;top:0;width:640px;height:560px;transform-origin:0 0}
+/* Between passes the scene stays on screen. .rewind (set by the script for under a second) makes every
+   highlight, link and check mark fade back at once, without the staggered delays they arrive with. */
+.fv-vis .rewind *,.fv-vis .rewind *::before,.fv-vis .rewind *::after{transition-delay:0s!important;transition-duration:.5s!important}
 .fv-vis .rings{position:absolute;inset:0;pointer-events:none}
 .fv-vis .doc{position:absolute;width:208px;opacity:0;transform:translate(var(--fx),var(--fy)) scale(.7)}
 .fv-vis .in .doc{opacity:1;transform:none;transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--i)*.18s),opacity .7s calc(var(--i)*.18s)}
@@ -35,7 +36,7 @@
 .fv-vis .links{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .fv-vis .ln{fill:none;stroke:var(--g);stroke-width:1.2;stroke-opacity:.55;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ld,0s) ease}
 .fv-vis .link .ln{stroke-dashoffset:0}
-.fv-vis .pl{fill:#c8f6dc;opacity:0;filter:drop-shadow(0 0 4px #5fc98f)}
+.fv-vis .pl{fill:#c8f6dc;opacity:0;filter:drop-shadow(0 0 4px #5fc98f);transition:opacity .4s}
 .fv-vis .link .pl{opacity:1}
 .fv-vis .hub{position:absolute;left:250px;top:210px;width:140px;height:140px;opacity:0;transform:scale(.6);transition:.9s cubic-bezier(.2,.8,.2,1) .3s}
 .fv-vis .in .hub{opacity:1;transform:none}

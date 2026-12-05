@@ -1,5 +1,7 @@
 /* FotoVerifai hero visual (index.html, ar/index.html): builds the four document cards, draws the links
    to the hub and runs the 14-second loop. Styles: css/hero-visual.css. No dependencies.
+   The cards, hub and status pill arrive once when the page loads and then stay on screen: between
+   passes only the highlights, links and verified state fade back before the next pass starts.
    Reduced-motion visitors get the final verified state, static. */
 (function(){
   var vis=document.getElementById('fv-vis');
@@ -84,13 +86,14 @@
     setTimeout(function(){go('scan')},2000);
     setTimeout(function(){go('link')},4700);
     setTimeout(function(){go('ok')},7600);
-    setTimeout(function(){stage.classList.add('out')},13200);
+    /* End of the pass. 'in' is never removed, so the scene stays visible; .rewind makes the
+       highlights, links and verified state fade back together instead of in their staggered order. */
     setTimeout(function(){
-      stage.classList.add('rst');
-      ['in','scan','link','ok','out'].forEach(function(c){stage.classList.remove(c)});
-      st.textContent=TXT.in;void stage.offsetWidth;stage.classList.remove('rst');
-      setTimeout(cycle,300);
-    },14000);
+      stage.classList.add('rewind');
+      ['scan','link','ok'].forEach(function(c){stage.classList.remove(c)});
+      st.textContent=TXT.in;
+    },13200);
+    setTimeout(function(){stage.classList.remove('rewind');setTimeout(cycle,300)},14000);
   }
   if(reduce){['in','scan','link','ok'].forEach(go);var pt=pulses;}else{setTimeout(cycle,300)}
 })();
