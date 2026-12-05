@@ -1,0 +1,40 @@
+# Publishes the website/ folder to GitHub Pages.
+# Runs on every push to main that changes the site, and can be started by hand from the Actions tab.
+name: Publish website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One publish at a time; a newer push waits for the running one instead of cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Get the files
+        uses: actions/checkout@v7
+      - name: Set up Pages
+        uses: actions/configure-pages@v6
+      - name: Package the website folder
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: website
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v5

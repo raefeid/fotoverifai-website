@@ -16,7 +16,13 @@ Then open http://localhost:4173/.
 
 ## Publish it
 
-Upload the contents of `website/` as the site root. On Vercel, set the project's Root Directory to `website`; no framework or build command is needed.
+The site is published with GitHub Pages at https://raefeid.github.io/fotoverifai-website/.
+
+Publishing is automatic: every push to the `main` branch that changes something in `website/` republishes the site, usually within a minute or two. The steps are in `.github/workflows/pages.yml`, and each run shows up in the repository's Actions tab, where it can also be started by hand.
+
+The site uses only relative links, so it works from that sub-address as it is. Keep links relative (`css/styles.css`, not `/css/styles.css`) or they will break there.
+
+To host it somewhere else, upload the contents of `website/` as the site root. On Vercel, set the project's Root Directory to `website`; no framework or build command is needed.
 
 ## Where things are
 
