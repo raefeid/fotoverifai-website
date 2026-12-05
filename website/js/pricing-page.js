@@ -17,9 +17,10 @@
    The cost calculator follows the same switch: with Yearly selected every amount in it is for the
    12 months, with the monthly instalment on its own line.
 
-   Other currencies: USD prices keep their cents. In AED, SAR and EGP every amount is rounded up to a
-   whole number, so no decimals are shown (see localAmount). The per-page and per-transaction rates
-   are the one exception and keep their decimals. */
+   Rounding: USD totals keep their cents. In AED, SAR and EGP every total (plan prices and the
+   calculator's lines) is rounded up to a whole number, so no decimals are shown (see localAmount).
+   The rate for one page or one transaction is never rounded to a whole number: in every currency it
+   is shown with two decimals (see unitHundredths), and the calculator multiplies by that rate. */
 (() => {
 'use strict';
 
@@ -162,31 +163,42 @@ function billed(usdCents) {
   return billing === 'yearly' ? usdCents * (100 - YEARLY_DISCOUNT_PERCENT) / 100 : usdCents;
 }
 
+/* The price of one page or one transaction in the display currency, in hundredths (19 is 0.19).
+   These rates are never rounded to a whole number. They are shown with two decimals in every
+   currency; a rate with more decimals is rounded up at the second one, so AED 0.1836 is shown as
+   AED 0.19. The calculator multiplies by this same rate, so its lines match what is shown. */
+function unitHundredths(usdCents) {
+  // toFixed(6) drops floating-point noise, so an exact 15 is not pushed up to 16.
+  return Math.ceil(Number((usdCents * snapshot.rates[currency]).toFixed(6)));
+}
+
 /* An amount in the display currency, from a price in US cents (per month) and a number of months.
-   USD keeps its cents. In any other currency the amount is rounded up to a whole number. It is rounded
-   per month and then multiplied, so a yearly figure is always exactly 12 times the monthly figure
-   shown next to it.
-   Per-page and per-transaction rates (kind 'unit') are not rounded in any currency: they are a
-   fraction of one unit (about AED 0.18 a page), so rounding them up would show several times the
-   real price. */
+   Totals: USD keeps its cents. In any other currency the amount is rounded up to a whole number. It
+   is rounded per month and then multiplied, so a yearly figure is always exactly 12 times the
+   monthly figure shown next to it.
+   Per-page and per-transaction rates (kind 'unit') keep two decimals instead: see unitHundredths. */
 function localAmount(usdCents, kind = 'money', months = 1) {
+  if (kind === 'unit') return unitHundredths(usdCents) / 100;
   const rate = snapshot.rates[currency];
-  if (currency === 'USD' || kind === 'unit') return (usdCents * months * rate) / 100;
+  if (currency === 'USD') return (usdCents * months * rate) / 100;
   // toFixed(6) drops floating-point noise, so an exact 150 is not pushed up to 151.
   return Math.ceil(Number(((usdCents * rate) / 100).toFixed(6))) * months;
 }
 
-/* The sum of several amounts given in US cents. In a converted currency each part is rounded up on
-   its own first, so the lines of the estimate add up to the total shown. */
-function localSum(usdCentsParts, months = 1) {
-  if (currency === 'USD') return localAmount(usdCentsParts.reduce((sum, cents) => sum + cents, 0), 'money', months);
-  return usdCentsParts.reduce((sum, cents) => sum + localAmount(cents, 'money', months), 0);
+/* The two lines of the cost estimate for one month, in hundredths of the display currency: the
+   package, and the extra pages or transactions at the rate shown on the page (number × that rate).
+   In a converted currency each line is then rounded up to a whole number, so the lines add up to
+   the total shown. */
+function estimateParts(packageUsdCents, extraUnits, usdCentsPerUnit) {
+  const extra = extraUnits * unitHundredths(usdCentsPerUnit);
+  if (currency === 'USD') return [packageUsdCents, extra];
+  return [localAmount(packageUsdCents) * 100, Math.ceil(extra / 100) * 100];
 }
 
 function formatAmount(amount, kind = 'money') {
   const number = amount.toLocaleString('en-US', {
     minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-    maximumFractionDigits: kind === 'unit' ? 4 : 2
+    maximumFractionDigits: 2
   });
   if (currency === 'USD') return '$' + number;
   return kind === 'headline' ? number : currency + ' ' + number;
@@ -359,22 +371,21 @@ function initializePricing(updateEstimate) {
     }
     monthlyVolume.textContent = T.count(count, unit);
     const excess = Math.max(0, count - included);
-    const excessCost = excess * rateInCents;
+    // One month in hundredths of the display currency: [package, extra units at the rate shown].
+    const parts = estimateParts(minimumInCents, excess, rateInCents);
+    const amount = (hundredths, times = 1) => (hundredths * times) / 100;
     if (included) {
       extraLabel.textContent = T.extra(excess, unit, formatPrice(rateInCents, 'unit'), months);
-      extraCost.textContent = ltr(formatPrice(excessCost, 'money', months));
+      extraCost.textContent = ltr(formatAmount(amount(parts[1], months)));
     }
     // The total is the package plus the extra units, as shown on the lines above it.
-    const parts = [minimumInCents, excessCost];
+    const perMonth = parts[0] + parts[1];
     if (savingAmount) {
-      const listParts = [included * listRateInCents, excess * listRateInCents];
-      savingAmount.textContent = ltr('−' + formatAmount(
-        currency === 'USD'
-          ? localAmount(listParts[0] + listParts[1] - parts[0] - parts[1], 'money', months)
-          : localSum(listParts, months) - localSum(parts, months)));
+      const listParts = estimateParts(included * listRateInCents, excess, listRateInCents);
+      savingAmount.textContent = ltr('−' + formatAmount(amount(listParts[0] + listParts[1] - perMonth, months)));
     }
-    if (perMonthAmount) perMonthAmount.textContent = ltr(formatAmount(localSum(parts)));
-    total.textContent = formatAmount(localSum(parts, months), 'headline');
+    if (perMonthAmount) perMonthAmount.textContent = ltr(formatAmount(amount(perMonth)));
+    total.textContent = formatAmount(amount(perMonth, months), 'headline');
   }
 
   planSelect.addEventListener('change', update);
