@@ -817,14 +817,12 @@ tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; 
 .fv-estimate .plan-controls .fx-controls { margin-bottom: 0; }
 .fv-estimate .bill-controls em { background: rgba(0, 197, 126, .18); color: #4fdca3; }
 .fv-estimate .bill-controls input:checked + span em { background: rgba(23, 33, 49, .16); color: #172131; }
-/* Yearly plan on the cards: last year's-worth at the monthly rate crossed out on its own line, the yearly
-   price below it, then what that comes to per month and the commitment */
+/* Yearly plan on the cards: a year's worth at the monthly rate crossed out on its own line, with the
+   yearly price below it */
 .plan .price .price-was { flex-basis: 100%; margin-bottom: 2px; color: #8a93a3; font-size: 1.1rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; text-decoration-thickness: 1.5px; }
-.plan .price > .bill-note { flex-basis: 100%; margin-top: 6px; color: #007f4e; font-size: .83rem; font-weight: 600; line-height: 1.36; white-space: normal; }
 .plan .price [hidden] { display: none; }
-.plan .price > .bill-note span, .meter b span { color: inherit; font: inherit; }
+.meter b span { color: inherit; font: inherit; }
 [data-yearly-only][hidden], [data-monthly-only][hidden] { display: none !important; }
-@media (max-width: 760px) { .plan .price > .bill-note { font-size: .83rem; } }
 /* Billing and currency switches in the plan heading are a little smaller where a mouse is the norm */
 @media (min-width: 761px) {
   .section-head .fx-controls legend { margin-bottom: 5px; font-size: .875rem; }

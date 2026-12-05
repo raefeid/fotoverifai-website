@@ -15,7 +15,7 @@
      data-monthly-only  shown only with Monthly selected
 
    The cost calculator follows the same switch: with Yearly selected every amount in it is for the
-   12 months, with the monthly instalment on its own line.
+   12 months. The yearly plan is paid yearly, so no per-month figure is shown for it.
 
    Rounding: USD totals keep their cents. In AED, SAR and EGP every total (plan prices and the
    calculator's lines) is rounded up to a whole number, so no decimals are shown (see localAmount).
@@ -24,7 +24,7 @@
 (() => {
 'use strict';
 
-/* Yearly plan: a 12-month commitment, still billed monthly, with every rate reduced by this percentage. */
+/* Yearly plan: a 12-month commitment, paid yearly, with every rate reduced by this percentage. */
 const YEARLY_DISCOUNT_PERCENT = 20;
 const MONTHS_PER_YEAR = 12;
 
@@ -174,8 +174,8 @@ function unitHundredths(usdCents) {
 
 /* An amount in the display currency, from a price in US cents (per month) and a number of months.
    Totals: USD keeps its cents. In any other currency the amount is rounded up to a whole number. It
-   is rounded per month and then multiplied, so a yearly figure is always exactly 12 times the
-   monthly figure shown next to it.
+   is rounded per month and then multiplied, so a yearly figure is always 12 times a whole monthly
+   amount.
    Per-page and per-transaction rates (kind 'unit') keep two decimals instead: see unitHundredths. */
 function localAmount(usdCents, kind = 'money', months = 1) {
   if (kind === 'unit') return unitHundredths(usdCents) / 100;
@@ -323,8 +323,6 @@ function initializePricing(updateEstimate) {
   const extraCost = document.getElementById('estimate-extra-cost');
   const savingLine = document.getElementById('estimate-saving');
   const savingAmount = document.getElementById('estimate-saving-amount');
-  const perMonthLine = document.getElementById('estimate-per-month');
-  const perMonthAmount = document.getElementById('estimate-per-month-amount');
   const unlimited = document.getElementById('estimate-unlimited');
 
   function readVolume(input) {
@@ -363,7 +361,6 @@ function initializePricing(updateEstimate) {
       : T.perUnit(formatPrice(rateInCents, 'unit'), unit);
     extraLine.hidden = !included || count === null;
     if (savingLine) savingLine.hidden = !yearly || count === null;
-    if (perMonthLine) perMonthLine.hidden = !yearly || count === null;
     if (count === null) {
       monthlyVolume.textContent = '—';
       total.textContent = '—';
@@ -384,7 +381,6 @@ function initializePricing(updateEstimate) {
       const listParts = estimateParts(included * listRateInCents, excess, listRateInCents);
       savingAmount.textContent = ltr('−' + formatAmount(amount(listParts[0] + listParts[1] - perMonth, months)));
     }
-    if (perMonthAmount) perMonthAmount.textContent = ltr(formatAmount(amount(perMonth)));
     total.textContent = formatAmount(amount(perMonth, months), 'headline');
   }
 
