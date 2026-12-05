@@ -10,7 +10,8 @@
 
    Markers the page understands:
      data-per-year      a plan's headline price: with Yearly selected it shows the 12-month total
-     data-list-price    the crossed-out price, which never takes the discount
+     data-list-price    a monthly-plan price, which never takes the yearly discount: the crossed-out
+                        price on the cards, and the FAQ table of monthly-plan minimums
      data-yearly-only   shown only with Yearly selected
      data-monthly-only  shown only with Monthly selected
 
@@ -59,7 +60,6 @@ const T = isAr ? {
   rate: (rate, code, date) => ltr('1 USD ≈ ' + rate + ' ' + code) + ' · ' + date,
   basisUsd: 'الأسعار معروضة بالدولار الأمريكي قبل الضريبة.',
   basisFx: (code, date) => 'تقديرات ' + code + ' محسوبة بسعر الصرف بتاريخ ' + date + '. الأسعار الأساسية بالدولار الأمريكي قبل الضريبة.',
-  basisYearly: ' الأسعار المعروضة هي أسعار الخطة السنوية، وتقل ' + YEARLY_DISCOUNT_PERCENT + '% عن الخطة الشهرية.',
   expandAll: 'توسيع الكل',
   collapseAll: 'طي الكل',
   dateLocale: 'ar-u-nu-latn'
@@ -79,7 +79,6 @@ const T = isAr ? {
   rate: (rate, code, date) => '1 USD ≈ ' + rate + ' ' + code + ' · ' + date,
   basisUsd: 'Prices are shown in USD before tax.',
   basisFx: (code, date) => 'These ' + code + ' estimates use the exchange rate dated ' + date + '. Base prices are in USD before tax.',
-  basisYearly: ' Yearly plan rates are shown, ' + YEARLY_DISCOUNT_PERCENT + '% below the monthly plan.',
   expandAll: 'Expand all',
   collapseAll: 'Collapse all',
   dateLocale: 'en-GB'
@@ -246,8 +245,7 @@ function initializePricing(updateEstimate) {
       note.querySelector('[data-fx-rate]').textContent = T.rate(rateNumber.format(snapshot.rates[currency]), currency, date);
     }
     if (faqNote) {
-      faqNote.textContent = (currency === 'USD' ? T.basisUsd : T.basisFx(currency, date))
-        + (billing === 'yearly' ? T.basisYearly : '');
+      faqNote.textContent = currency === 'USD' ? T.basisUsd : T.basisFx(currency, date);
     }
     updateEstimate();
   }
