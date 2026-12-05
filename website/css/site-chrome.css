@@ -11,6 +11,8 @@
   --navy: #243144; --navy-900: #172131; --green: #00c57e;
   --font: "Caros", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
   --container: 1200px; --gutter: 24px; --header-h: 72px;
+  /* Extra header width on wide screens; the same value as --wide-grow in css/styles.css */
+  --wide-grow: clamp(0px, min((100vw - 1440px) * .5, (100vh - 825px) * 1.18), 100px);
   font-family: var(--font); font-size: 17px; line-height: 1.6;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
@@ -45,6 +47,8 @@
   color: var(--ink); border-bottom: 1px solid var(--line);
 }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 32px; }
+/* On wide screens the header is as wide as the home page hero (same rule as in css/styles.css) */
+.site-header .header-inner { max-width: calc(var(--container) + var(--wide-grow) * 1.8); padding-inline: calc(var(--gutter) + var(--wide-grow) * .036); }
 .site-header .brand img { height: 30px; width: auto; }
 .site-header .nav { display: flex; align-items: center; gap: 4px; margin-inline-start: 8px; }
 .site-header .nav > a {

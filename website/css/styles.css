@@ -59,6 +59,10 @@
   --container: 1200px;
   --gutter: 24px;
   --header-h: 72px;
+  /* Extra size for wide screens. 0 on windows up to 1440px wide or 825px tall, rising to 100px at
+     1640px wide and 910px tall. The home page hero and the header add a share of it to their sizes
+     (see "Wide screens" above .hero-grid), so both are up to 15% larger there and unchanged elsewhere. */
+  --wide-grow: clamp(0px, min((100vw - 1440px) * .5, (100vh - 825px) * 1.18), 100px);
 }
 
 html[lang="ar"] { --font: "Caros", "IBM Plex Sans Arabic", system-ui, sans-serif; }  /* Caros for Latin text and digits; Arabic letters fall back to Plex */
@@ -126,6 +130,9 @@ p { margin: 0; }
 /* Light header: reuses the light palette so the mobile menu panel is light too */
 .site-header { color-scheme: light; --bg: #f7f7f4; --surface: #ffffff; --surface-2: #fbfbf9; --ink: #243144; --muted: #5b6577; --subtle: #8a93a3; --line: #e3e5e9; --line-strong: #cfd3da; --green-600: #00a063; color: var(--ink); border-bottom-color: var(--line); }
 .header-inner { height: 100%; display: flex; align-items: center; gap: 32px; }
+/* On wide screens the header is as wide as the home page hero, so the logo sits above the heading
+   and the button above the animation (see --wide-grow). css/site-chrome.css repeats this for the pricing page. */
+.header-inner { max-width: calc(var(--container) + var(--wide-grow) * 1.8); padding-inline: calc(var(--gutter) + var(--wide-grow) * .036); }
 .brand img { height: 30px; width: auto; }
 .nav { display: flex; align-items: center; gap: 4px; margin-inline-start: 8px; }
 .nav > a {
@@ -176,20 +183,28 @@ p { margin: 0; }
   background: linear-gradient(90deg, rgba(11,18,32,.92) 0%, rgba(11,18,32,.7) 42%, rgba(11,18,32,.15) 75%), linear-gradient(to top, var(--bg), transparent 30%); }
 [dir="rtl"] .hero::after { background: linear-gradient(270deg, rgba(11,18,32,.92) 0%, rgba(11,18,32,.7) 42%, rgba(11,18,32,.15) 75%), linear-gradient(to top, var(--bg), transparent 30%); }
 @media (max-width: 960px) { .hero::after { background: linear-gradient(rgba(11,18,32,.6), rgba(11,18,32,.8)), linear-gradient(to top, var(--bg), transparent 30%); } }
-.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-.hero-copy { display: grid; gap: 24px; justify-items: start; }
+/* Wide screens: the whole hero (heading, text, buttons and animation) grows by up to 15%.
+   Each size below adds its share of --wide-grow (set in :root): the multiplier is the size x .0015,
+   which comes to 15% when --wide-grow is at its full 100px. On windows up to 1440px wide the
+   animation already reaches close to the screen edge, so --wide-grow is 0 there and nothing changes. */
+.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(32px, 5vw, 72px); align-items: center;
+  max-width: calc(var(--container) + var(--wide-grow) * 1.8); padding-inline: calc(var(--gutter) + var(--wide-grow) * .036); }
+.hero-copy { display: grid; gap: calc(24px + var(--wide-grow) * .036); justify-items: start; }
 .hero-3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
 .hero-3d.is-on { opacity: 1; }
 .hero-3d.is-on.is-faint { opacity: .22; }
-.hero .display { font-size: clamp(36px, 4.2vw, 58px); }
+.hero .display { font-size: calc(clamp(36px, 4.2vw, 58px) + var(--wide-grow) * .087); }
 /* Typewriter word in the hero heading (js/site.js); its own line so the heading never reflows */
 .type-line { display: block; min-height: 1.02em; white-space: nowrap; }
 .caret { display: inline-block; width: 4px; height: .8em; margin-inline-start: 6px; vertical-align: -0.04em; border-radius: 1px; background: var(--green-600); animation: caret-blink 1.05s step-end infinite; }
 @keyframes caret-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .caret { display: none; } }
-.hero-sub { margin-top: 18px; font-size: clamp(19px, 1.7vw, 23px); font-weight: 600; color: var(--ink); line-height: 1.35; }
-.hero-sub + .lead { margin-top: 10px; }
+.hero-sub { margin-top: calc(18px + var(--wide-grow) * .027); font-size: calc(clamp(19px, 1.7vw, 23px) + var(--wide-grow) * .0345); font-weight: 600; color: var(--ink); line-height: 1.35; }
+.hero-sub + .lead { margin-top: calc(10px + var(--wide-grow) * .015); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+/* .hero-actions is also used on the Our Solution page, so the wide-screen growth is limited to the home hero */
+.hero .hero-actions { gap: calc(12px + var(--wide-grow) * .018); margin-top: calc(8px + var(--wide-grow) * .012); }
+.hero .hero-actions .btn { height: calc(48px + var(--wide-grow) * .072); padding-inline: calc(22px + var(--wide-grow) * .033); font-size: calc(16px + var(--wide-grow) * .024); }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14.5px; color: var(--muted); margin-top: 8px; }
 .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
 .hero-meta svg { color: var(--green-600); }
@@ -207,10 +222,11 @@ p { margin: 0; }
    needs; the animation takes the rest of the row and also reaches past the page margin (--hero-bleed)
    on screens wider than the page. That makes it about 15% larger than an even split on small laptops
    and 25% larger from about 1350px wide. On short screens its height is capped so the hero does not
-   outgrow the screen. */
+   outgrow the screen. On wide screens the columns, gap and bleed grow with the rest of the hero
+   (--wide-grow, see above .hero-grid). */
 @media (min-width: 961px) {
-  .hero-grid { grid-template-columns: clamp(456px, calc(45vw - 16px), 552px) minmax(0, 1fr); column-gap: clamp(24px, calc(7.9vw - 57px), 40px); }
-  .hero-visual { --hero-bleed: clamp(10px, calc(50vw - 596px), 81px); }
+  .hero-grid { grid-template-columns: calc(clamp(456px, calc(45vw - 16px), 552px) + var(--wide-grow) * .828) minmax(0, 1fr); column-gap: calc(clamp(24px, calc(7.9vw - 57px), 40px) + var(--wide-grow) * .06); }
+  .hero-visual { --hero-bleed: calc(clamp(10px, calc(50vw - 596px), 81px) + var(--wide-grow) * .1215); }
   .hero-visual .fv-vis { width: calc(100% + var(--hero-bleed)); max-width: max(594px, calc((100vh - 264px) * 1.143)); margin-right: calc(-1 * var(--hero-bleed)); }
   /* The animation is always laid out left-to-right inside, so its outer side is set per page direction */
   [dir="rtl"] .hero-visual .fv-vis { margin-right: 0; margin-left: calc(-1 * var(--hero-bleed)); }
@@ -940,7 +956,7 @@ html[lang="ar"] .field-head { text-transform: none; letter-spacing: 0; font-size
 /* Figures line up in columns now that labels no longer use a monospace face */
 .field .conf, .risk-factors b, .sig-score, .tx-head b, .demo-stepno, .meter-row b, .stat b { font-variant-numeric: tabular-nums; }
 .demo-left { padding-top: 48px; }
-.hero .hero-lead { font-size: clamp(15px, 1.15vw, 17px); max-width: 520px; }
+.hero .hero-lead { font-size: calc(clamp(15px, 1.15vw, 17px) + var(--wide-grow) * .0255); max-width: calc(520px + var(--wide-grow) * .78); }
 /* Demo disclaimer under the section intro */
 .demo-disclaimer { display: flex; gap: 10px; align-items: flex-start; max-width: 720px; margin: 4px auto 0; padding: 12px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--surface); font-size: 14px; line-height: 1.55; color: var(--muted); text-align: start; }
 .demo-disclaimer svg { flex: none; margin-top: 2px; color: var(--amber); }
