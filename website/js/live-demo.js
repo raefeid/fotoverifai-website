@@ -22,6 +22,9 @@
   if (query.get("presenter") === "0") S.presenter = false;
   if (isSector(query.get("sector"))) S.sector = query.get("sector");
   function save() { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  // Links such as live-demo.html?sector=banking set the sector once: keep it, then drop it from the
+  // address so that reloading does not undo a sector the visitor picks afterwards.
+  if (location.search) { save(); try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {} }
 
   function freshUi() { return { busy: null, hl: null, doc: {}, modal: null, msg: null }; }
   var ui = freshUi();
