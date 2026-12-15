@@ -24,7 +24,7 @@
   var T = {
     en: {
       home: "Home", solution: "Our Solution", useCases: "Use Cases",
-      about: "About us", contact: "Contact us", demo: "Request a demo", pricing: "Pricing",
+      about: "About us", contact: "Contact us", demo: "Request a Demo", pricing: "Pricing",
       lang: "العربية", menu: "Menu",
       tagline: "AI transaction processing and verification for government entities and large enterprises.",
       product: "Product", liveDemo: "Live demo", company: "Company", getInTouch: "Get in touch",

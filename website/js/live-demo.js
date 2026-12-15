@@ -313,7 +313,7 @@
         '<div class="ld-sum">' + cols + "</div>" +
         '<div class="cta-band ld-cta"><div><h2>' + t("See it on your own documents", "شاهده على مستنداتك") + "</h2><p>" +
           t("Book a 30-minute walkthrough. We will run your document types and your rules, starting from " + s.label.toLowerCase() + ".", "احجز جولة تعريفية مدتها 30 دقيقة نشغّل فيها أنواع مستنداتك وقواعدك، بدءًا من قطاع " + s.label + ".") + "</p></div>" +
-          '<div class="ld-cta-btns"><a class="btn btn-green" href="request-demo.html?sector=' + encodeURIComponent(s.requestSector) + '">' + t("Request a demo", "اطلب عرضًا توضيحيًا") + "</a>" +
+          '<div class="ld-cta-btns"><a class="btn btn-green" href="request-demo.html?sector=' + encodeURIComponent(s.requestSector) + '">' + t("Request a Demo", "اطلب عرضًا توضيحيًا") + "</a>" +
           '<a class="btn btn-ghost" href="pricing.html">' + t("See plans and pricing", "الباقات والأسعار") + "</a></div></div>" +
         '<div class="ld-sum-actions"><button type="button" class="btn btn-ghost btn-sm" data-a="restart">' + ico("undo") + " " + t("Start again", "ابدأ من جديد") + "</button>" +
           '<a class="btn btn-ghost btn-sm" href="#/">' + t("Try another sector", "جرّب قطاعًا آخر") + "</a></div>" +
