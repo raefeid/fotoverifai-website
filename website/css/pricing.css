@@ -9,6 +9,7 @@
   --green-ink: #007f4e;
   --line: #e3e5e9;
   --wrap: 1152px;
+  --section-gap: clamp(48px, 7vw, 96px);   /* the space between every section on the page */
   color: var(--ink);
   background: #f7f7f4;
   --font: "Caros", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -25,15 +26,12 @@ input, select, button { font: inherit; }
 button, summary, a { -webkit-tap-highlight-color: transparent; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 3px solid #00a063; outline-offset: 4px; }
-[id] { scroll-margin-top: 140px; }
+[id] { scroll-margin-top: 96px; }   /* below the sticky site header (72px) */
 .wrap { width: min(calc(100% - 48px), var(--wrap)); margin-inline: auto; }   /* the same edges as the site header */
 .ic { flex: none; display: block; }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .skip:focus { position: fixed; left: 10px; top: 10px; z-index: 50; padding: 12px; background: #fff; }
-.sales-button, .plan-action { display: inline-flex; justify-content: center; align-items: center; text-decoration: none; font-weight: 600; transition: background-color .16s, border-color .16s, box-shadow .16s; }
-.sales-button { gap: 9px; background: var(--ink); color: #fff; border-radius: 7px; height: 41px; padding: 0 18px; font-size: .92rem; }
-.sales-button .ic { width: 17px; height: 17px; }
-.sales-button:hover { background: #34445c; }
+.plan-action { display: inline-flex; justify-content: center; align-items: center; text-decoration: none; font-weight: 600; transition: background-color .16s, border-color .16s, box-shadow .16s; }
 /* The hero band uses the same dark navy as the hero of every other page (--bg in styles.css): a large title,
    a one-line intro and the illustration, whose width is set on .hero-art. */
 .hero { background: #0b1220; color: #eef2f7; overflow: hidden; position: relative; }
@@ -45,9 +43,9 @@ button, summary { cursor: pointer; }
 .hero-art { width: clamp(300px, 30vw, 400px); margin-block: 0; }
 /* The plan board is kept compact so the heading, switches and all three cards fit in one screen on a
    laptop: tight spacing and slightly smaller type than the rest of the page. The scroll margin puts the
-   heading just under the sticky header and section bar when "Plans" is clicked. */
-.plan-section { padding-top: 20px; scroll-margin-top: 122px; }
-.section-head { display: flex; gap: 18px; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+   heading just under the sticky header when "Plans" is linked to. */
+.plan-section { padding-top: clamp(32px, 4.5vw, 56px); scroll-margin-top: 72px; }
+.section-head { display: flex; gap: 18px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
 .section-head h2 { font-size: clamp(1.7rem, 2.5vw, 2.2rem); }
 h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.12; font-weight: 625; letter-spacing: -.052em; }
 .currency { display: inline-flex; align-items: center; gap: 8px; font-size: .875rem; color: #5b6577; white-space: nowrap; }
@@ -94,7 +92,7 @@ tbody tr:last-child > * { border: 0; }
 tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; height: 18px; width: 18px; }
 /* FAQ: heading row on top, then a topic list beside the questions. Each topic's questions sit in a
    white card, like the feature comparison above, so questions, answers and the +/- line up on one edge. */
-.faq { margin-block: 72px; }
+.faq { margin-block: var(--section-gap); }
 .faq-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 24px; margin-bottom: 30px; }
 .faq-contact { color: var(--soft-ink); font-size: .93rem; line-height: 1.6; }
 .faq-contact a, .faqs a { color: var(--green-ink); font-weight: 600; text-underline-offset: 3px; }
@@ -168,13 +166,9 @@ tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; 
 .faqs th:first-child { width: auto; }
 .faqs thead th { background: none; color: var(--ink); border-bottom: 1.5px solid #cfd3da; }
 @media (min-width: 901px) and (min-height: 670px) {
-  .faq-sidebar { position: sticky; top: 148px; }   /* site header 72 + section bar 52 + 24 */
-}
-@media (min-width: 901px) and (max-width: 960px) and (min-height: 670px) {
-  .faq-sidebar { top: 96px; }                      /* the section bar does not stick at this width */
+  .faq-sidebar { position: sticky; top: 96px; }    /* site header 72 + 24 */
 }
 @media (max-width: 900px) {
-  .faq { margin-block: 48px; }
   .faq-head { margin-bottom: 16px; }
   .faq-body { grid-template-columns: 1fr; gap: 26px; }
   .faq-sidebar { display: none; }   /* topic links show beside the questions on wide screens only */
@@ -196,8 +190,7 @@ tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; 
   .hero-art { width: clamp(170px, 32vw, 240px); }
   .hero p { font-size: 1rem; }
   .product-category { font-size: .72rem; gap: 7px; }
-  .plan-section { padding-top: 24px; }
-  .section-head { margin-bottom: 14px; }
+  .section-head { margin-bottom: 16px; }
   .plans-grid { grid-template-columns: 1fr; gap: 14px; }
   .plan { grid-template-rows: auto; grid-row: auto; padding: 19px 20px 20px; }
   .plan-top { margin-bottom: 10px; }
@@ -477,8 +470,8 @@ tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; 
 /* ---------- Cost calculator ---------- */
 .fv-estimate {
   box-sizing: border-box;
-  width: min(calc(100% - 48px), 1120px);
-  margin: 0 auto;
+  width: min(calc(100% - 48px), var(--wrap));   /* the same edges as .wrap */
+  margin: var(--section-gap) auto;
   padding: clamp(26px, 4.3vw, 60px);
   color: #eef2f7;
   border-radius: 24px;
@@ -559,7 +552,7 @@ tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; 
 .fv-estimate__allowance { margin: 11px 0 0; font-size: .875rem; line-height: 1.5; }
 .fv-estimate__tax { margin: 13px 0 0; font-size: .8rem; line-height: 1.45; }
 @media (max-width: 760px) {
-  .fv-estimate { width: calc(100% - 32px); border-radius: 16px; }
+  .fv-estimate { border-radius: 16px; }
   .fv-estimate__grid { grid-template-columns: 1fr; }
   .fv-estimate__result { border-inline-start: 0; border-top: 1px solid #3f4d64; padding: 24px 0 0; }
 }
@@ -596,7 +589,7 @@ tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; 
 
 /* ---------- Feature comparison matrix ---------- */
 .mx {
-  margin: clamp(36px, 5vw, 70px) auto;
+  margin: var(--section-gap) auto;
   color: var(--ink);
 }
 .mx-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
@@ -685,7 +678,7 @@ tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; 
 
 /* ---------- Enterprise (on-premises) offer ---------- */
 .enterprise-offer {
-  margin-block: clamp(48px, 6vw, 80px);
+  margin-block: var(--section-gap);
 }
 .enterprise-offer h2 span {
   color: var(--green);
@@ -811,24 +804,6 @@ tbody .ic { color: var(--green); display: inline-block; vertical-align: middle; 
 .mx-deployment-note { display: block; margin-top: 4px; color: #5b6577; font-size: .86rem; line-height: 1.4; font-weight: 400; }
 .mx-deployment-note a { color: var(--green-ink); text-underline-offset: 2px; }
 
-/* ---------- Section bar: sits under the shared site header (site-chrome.css) ---------- */
-.page-nav-bar { position: sticky; top: 72px; z-index: 9; background: rgba(255, 255, 255, .97); border-bottom: 1px solid #e3e5e9; backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); }
-.page-nav-inner { height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.page-nav { display: flex; align-items: stretch; align-self: stretch; gap: 30px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.page-nav::-webkit-scrollbar { display: none; }
-.page-nav a { position: relative; display: flex; align-items: center; text-decoration: none; color: #5b6577; font-size: .938rem; font-weight: 550; white-space: nowrap; }
-.page-nav a:hover, .page-nav a.active { color: var(--ink); }
-.page-nav .active::after { content: ""; position: absolute; height: 3px; inset: auto 0 0; background: #00c57e; }
-.page-nav-bar .sales-button { flex: none; height: 36px; padding: 0 15px; font-size: .88rem; }
-@media (max-width: 960px) {
-  .page-nav-bar { position: static; }
-  .page-nav-inner { height: 48px; }
-  .page-nav { gap: 22px; padding-inline-end: 24px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
-  [dir="rtl"] .page-nav { -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to left, #000 calc(100% - 32px), transparent); }
-}
-@media (max-width: 640px) {
-  .page-nav-bar .sales-button { display: none; }
-}
 
 /* ---------- Monthly / yearly billing ---------- */
 .plan-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; }

@@ -1,8 +1,7 @@
 /* FotoVerifai pricing page (pricing.html and ar/pricing.html)
-   1. Section bar: highlights the section in view
-   2. Billing (monthly / yearly) and display currency
-   3. Cost calculator
-   4. Feature matrix: expand / collapse all
+   1. Billing (monthly / yearly) and display currency
+   2. Cost calculator
+   3. Feature matrix: expand / collapse all
 
    Prices live in the HTML as data-usd-cents, the monthly-plan price in US cents. Change a price there
    (plan cards, FAQ table, and data-cents on the calculator's <option>s) and the whole page follows.
@@ -84,41 +83,7 @@ const T = isAr ? {
   dateLocale: 'en-GB'
 };
 
-/* ---------- 1. Section bar ---------- */
-(() => {
-  const nav = document.getElementById('page-nav');
-  if (!nav) return;
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const sections = links.map(link => document.querySelector(link.hash));
-
-  function updateActive() {
-    const marker = Math.min(window.innerHeight * .4, 220);
-    let active = sections[0];
-    for (const section of sections) {
-      if (section && section.getBoundingClientRect().top <= marker) active = section;
-    }
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-      active = sections.at(-1);
-    }
-    for (const link of links) {
-      const current = link.hash === '#' + active.id;
-      link.classList.toggle('active', current);
-      if (current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    }
-  }
-  let scheduled = false;
-  function queueUpdate() {
-    if (scheduled) return;
-    scheduled = true;
-    requestAnimationFrame(() => { scheduled = false; updateActive(); });
-  }
-  window.addEventListener('scroll', queueUpdate, { passive: true });
-  window.addEventListener('resize', queueUpdate);
-  updateActive();
-})();
-
-/* ---------- 2. Billing and currency ---------- */
+/* ---------- 1. Billing and currency ---------- */
 // Rates are quoted as units of local currency for USD 1.
 const bundledRates = {
   asOf: 1796342552,
@@ -302,7 +267,7 @@ function initializePricing(updateEstimate) {
   refreshRates();
 }
 
-/* ---------- 3. Cost calculator ---------- */
+/* ---------- 2. Cost calculator ---------- */
 (() => {
   const section = document.getElementById('calculator');
   if (!section) { initializePricing(() => {}); return; }
@@ -407,7 +372,7 @@ function initializePricing(updateEstimate) {
   initializePricing(update);
 })();
 
-/* ---------- 4. Feature matrix ---------- */
+/* ---------- 3. Feature matrix ---------- */
 (() => {
   const comparison = document.getElementById('feature-comparison');
   if (!comparison) return;
