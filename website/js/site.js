@@ -253,13 +253,40 @@
       });
       if (focus) tab.focus();
     }
-    tabs.forEach(function (b) { b.addEventListener("click", function () { select(b); }); });
-    root.querySelector('[role="tablist"]').addEventListener("keydown", function (e) {
+    /* Auto-switch: the next sector every AUTO_MS while the tabs are on screen. It pauses while the pointer
+       or keyboard focus is inside, and stops for good once the visitor picks a tab. Off for reduced motion. */
+    var AUTO_MS = 3500, list = root.querySelector('[role="tablist"]');
+    var auto = !reduceMotion && tabs.length > 1, timer = null, inView = false, paused = false;
+    function current() { for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute("aria-selected") === "true") return i; return 0; }
+    function schedule() {
+      clearTimeout(timer);
+      if (!auto || !inView || paused || document.hidden) return;
+      timer = setTimeout(function () {
+        var next = tabs[(current() + 1) % tabs.length];
+        select(next);
+        if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: next.offsetLeft - (list.clientWidth - next.offsetWidth) / 2, behavior: "smooth" });
+        schedule();
+      }, AUTO_MS);
+    }
+    function stopAuto() { auto = false; clearTimeout(timer); }
+    function pause(on) { paused = on; schedule(); }
+    if (auto) {
+      new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(root);
+      root.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") pause(true); });
+      root.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") pause(false); });
+      root.addEventListener("focusin", function () { pause(true); });
+      root.addEventListener("focusout", function (e) { if (!root.contains(e.relatedTarget)) pause(false); });
+      document.addEventListener("visibilitychange", schedule);
+    }
+
+    tabs.forEach(function (b) { b.addEventListener("click", function () { stopAuto(); select(b); }); });
+    list.addEventListener("keydown", function (e) {
       var i = tabs.indexOf(document.activeElement);
       var step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
       if (i < 0 || !step) return;
       if (isAr) step = -step;
       e.preventDefault();
+      stopAuto();
       select(tabs[(i + step + tabs.length) % tabs.length], true);
     });
   });

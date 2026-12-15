@@ -754,7 +754,7 @@
     var pass = x.s === "pass";
     return '<div class="rule ' + x.s + '"><span class="ri">' + (pass ? "✓" : "!") + "</span>" +
       "<div><strong>" + t(x.en, x.ar) + "</strong><small>" + t(x.den, x.dar) + "</small>" +
-      (x.issue ? '<button type="button" class="demo-link" data-goto-issue="' + x.issue + '">' + UI.viewIssue + " →</button>" : "") +
+      (x.issue ? '<button type="button" class="demo-link" data-goto-issue="' + x.issue + '">' + UI.viewIssue + "</button>" : "") +
       "</div>" +
       '<span class="st ' + (pass ? "st-pass" : "st-flag") + '">' + (pass ? UI.pass : UI.flag) + "</span></div>";
   }
