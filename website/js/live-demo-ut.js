@@ -64,7 +64,7 @@
           t("This is how files really arrive from a counter or a shared mailbox. Nobody has labelled anything.", "هكذا تصل الملفات فعليًا من مكتب الخدمة أو البريد المشترك، دون أي تصنيف يدوي.")) +
         fileCard + '<div class="pg-strip">' + order.map(function (p, i) { return thumb(A.docBy(p[0]), p[1], i + 1); }).join("") + "</div>" +
         '<div class="ld-actions"><button type="button" class="btn btn-primary" data-a="sort"' + (u.busy ? " disabled" : "") + ">" +
-          (u.busy === "sort" ? t("Splitting, classifying, checking…", "جارٍ الفصل والتصنيف والفحص…") : t("Sort and check", "افرز وافحص") + " " + ico("arrow")) + "</button></div></div>";
+          (u.busy === "sort" ? t("Splitting, classifying, checking…", "جارٍ الفصل والتصنيف والفحص…") : t("Sort and check", "افرز وافحص")) + "</button></div></div>";
     }
     var flagged = 0, passed = 0;
     var groups = s.docs.map(function (d) {
@@ -408,7 +408,7 @@
           var c = cfgFrom(state.rules)(r);
           return "<li" + (c.on ? "" : ' class="is-off"') + "><span>" + sentence(r, c) + "</span>" + (r.editable ? '<em class="ld-editable">' + ico("pencil") + " " + t("You can change this", "يمكنك تغييرها") + "</em>" : "") + "</li>";
         }).join("") + "</ol>" +
-        '<div class="ld-actions"><button type="button" class="btn btn-primary" data-a="verify">' + t("Verify this transaction", "تحقّق من هذه المعاملة") + " " + ico("arrow") + "</button></div>";
+        '<div class="ld-actions"><button type="button" class="btn btn-primary" data-a="verify">' + t("Verify this transaction", "تحقّق من هذه المعاملة") + "</button></div>";
     } else {
       var sub = ev.decision === "approved" ? t("No exceptions. Approved straight through, with no reviewer.", "لا ملاحظات. اعتُمدت مباشرة دون مراجِع.")
         : ev.decision === "review" ? t("Waiting for a reviewer's decision.", "بانتظار قرار المراجِع.")

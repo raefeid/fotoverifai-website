@@ -93,7 +93,7 @@
          what: t("One mixed scan is split, classified and checked, and only the problems reach a reviewer.", "يُفصل الملف الممسوح المختلط ويُصنَّف ويُفحص، ولا يصل إلى المراجِع إلا ما يحتاج إلى نظر."),
          tabs: [[BEAT.run, t("Sort and check", "الفرز والفحص")], [BEAT.change, t("Set the review threshold", "ضبط حد المراجعة")], [BEAT.tryit, t("Review the problems", "مراجعة الملاحظات")], [BEAT.tryit, t("Export the record", "تصدير السجل")]] },
     t: { n: 3, key: "t", plan: t("Transaction Processing & Audit", "معالجة المعاملات والتدقيق"), name: t("Verify a transaction", "التحقق من معاملة"),
-         short: t("Transaction", "المعاملة"), icon: "shield", badge: t("Flagship", "الباقة الرئيسية"),
+         short: t("Transaction", "المعاملة"), icon: "shield",
          what: t("A complete case is checked against your rules and gets a decision you can audit.", "تُفحص الحالة الكاملة وفق قواعدك وتحصل على قرار قابل للتدقيق."),
          tabs: [[BEAT.run, t("Verify the transaction", "التحقق من المعاملة")], [BEAT.change, t("Change a rule", "تغيير قاعدة")], [BEAT.tryit, t("Decide and audit", "القرار والتدقيق")]] }
   };
@@ -201,8 +201,7 @@
   function barHtml(r) {
     var levels = ORDER.map(function (k, i) {
       var m = MODES[k], done = levelDone(k);
-      return (i ? '<span class="ld-level-arrow" aria-hidden="true">' + (isAr ? "←" : "→") + "</span>" : "") +
-        '<a class="ld-level' + (r === k ? " is-on" : "") + (done ? " is-done" : "") + '" href="#/' + k + '"' + (r === k ? ' aria-current="step"' : "") + ">" +
+      return '<a class="ld-level' + (r === k ? " is-on" : "") + (done ? " is-done" : "") + '" href="#/' + k + '"' + (r === k ? ' aria-current="step"' : "") + ">" +
         '<span class="n">' + (done ? ico("check") : m.n) + "</span><span><b>" + m.short + "</b><small>" + m.name + "</small></span></a>";
     }).join("");
     return '<div class="container ld-bar-in">' +
@@ -233,7 +232,7 @@
         '<span class="ld-door-ico">' + ico(m.icon) + "</span>" +
         "<h3>" + m.name + '</h3><p class="ld-door-plan">' + m.plan + "</p>" +
         '<p class="ld-door-line">' + s.line[k] + "</p>" +
-        '<span class="ld-door-go">' + t("About 2 minutes", "نحو دقيقتين") + " " + ico("arrow") + "</span></a>";
+        '<span class="ld-door-go">' + t("About 2 minutes", "نحو دقيقتين") + "</span></a>";
     }).join("");
     return '<section class="ld-hero ld-dark"><div class="container">' +
         '<span class="ld-eyebrow">' + t("Live demo · Prototype", "العرض التفاعلي · نموذج أولي") + "</span>" +
@@ -241,7 +240,7 @@
         '<p class="lead">' + t("Pick your sector, then read one document, check a whole file, or verify a complete transaction. No sign-up. Every step starts filled in, so you only click.",
                                 "اختر قطاعك، ثم اقرأ مستندًا واحدًا، أو افحص ملفًا كاملًا، أو تحقق من معاملة كاملة. دون تسجيل، وكل خطوة جاهزة مسبقًا، فما عليك إلا النقر.") + "</p>" +
         '<div class="ld-pick"><span class="ld-pick-label">' + t("1. Choose a sector", "1. اختر القطاع") + '</span><div class="ld-sectiles">' + sectors + "</div></div>" +
-        '<div class="ld-hero-cta"><button type="button" class="btn btn-primary" data-a="tour">' + t("Take the guided tour", "ابدأ الجولة الإرشادية") + " " + ico("arrow") + "</button>" +
+        '<div class="ld-hero-cta"><button type="button" class="btn btn-primary" data-a="tour">' + t("Take the guided tour", "ابدأ الجولة الإرشادية") + "</button>" +
           '<span class="ld-hero-note">' + t("About 6 minutes: the same " + s.tx.label.toLowerCase() + " file climbs all three levels.", "نحو 6 دقائق: ملف «" + s.tx.label + "» نفسه يمرّ بالمستويات الثلاثة.") + "</span></div>" +
       "</div></section>" +
       '<section class="ld-doors-sec"><div class="container">' +
@@ -274,7 +273,7 @@
     var foot = atEnd ? "" : '<div class="ld-foot">' +
       (tab > 0 ? '<button type="button" class="btn btn-ghost btn-sm" data-a="tab" data-n="' + (tab - 1) + '">' + t("Back", "السابق") + "</button>" : "<span></span>") +
       '<span class="ld-foot-hint">' + (done ? "" : A.hint[k][tab]) + "</span>" +
-      '<button type="button" class="btn btn-primary btn-sm" data-a="next"' + (done || !S.guided || S.presenter ? "" : " disabled") + ">" + nextLabel + " " + ico("arrow") + "</button></div>";
+      '<button type="button" class="btn btn-primary btn-sm" data-a="next"' + (done || !S.guided || S.presenter ? "" : " disabled") + ">" + nextLabel + "</button></div>";
 
     return '<section class="ld-mode"><div class="container">' +
       '<div class="ld-mode-head"><div><span class="ld-eyebrow">' + t("Level ", "المستوى ") + m.n + " · " + m.plan + "</span><h1>" + m.name + "</h1></div>" +
@@ -302,7 +301,7 @@
         return '<li class="' + (x[1] ? "yes" : "no") + '">' + (x[1] ? ico("check") : '<span class="dash">–</span>') + "<span>" + x[0] + "</span></li>";
       }).join("");
       return '<div class="ld-sumcol"><span class="ld-eyebrow">' + t("Level ", "المستوى ") + m.n + "</span><h3>" + m.plan + '</h3><ul class="ld-did">' + items + "</ul>" +
-        '<a class="link-arrow" href="#/' + k + '">' + (state.max ? t("Open again", "افتح مرة أخرى") : t("Try this level", "جرّب هذا المستوى")) + " " + (isAr ? "←" : "→") + "</a></div>";
+        '<a class="btn btn-ghost btn-sm" href="#/' + k + '">' + (state.max ? t("Open again", "افتح مرة أخرى") : t("Try this level", "جرّب هذا المستوى")) + "</a></div>";
     }).join("");
     return '<section class="ld-hero ld-dark ld-sumhero"><div class="container">' +
         '<span class="ld-eyebrow">' + s.label + " · " + s.tx.label + "</span>" +
@@ -313,7 +312,7 @@
         '<div class="ld-sum">' + cols + "</div>" +
         '<div class="cta-band ld-cta"><div><h2>' + t("See it on your own documents", "شاهده على مستنداتك") + "</h2><p>" +
           t("Book a 30-minute walkthrough. We will run your document types and your rules, starting from " + s.label.toLowerCase() + ".", "احجز جولة تعريفية مدتها 30 دقيقة نشغّل فيها أنواع مستنداتك وقواعدك، بدءًا من قطاع " + s.label + ".") + "</p></div>" +
-          '<div class="ld-cta-btns"><a class="btn btn-green" href="request-demo.html?sector=' + encodeURIComponent(s.requestSector) + '">' + t("Request a demo", "اطلب عرضًا توضيحيًا") + "</a>" +
+          '<div class="ld-cta-btns"><a class="btn btn-green" href="request-demo.html?sector=' + encodeURIComponent(s.requestSector) + '">' + t("Request a Demo", "اطلب عرضًا توضيحيًا") + "</a>" +
           '<a class="btn btn-ghost" href="pricing.html">' + t("See plans and pricing", "الباقات والأسعار") + "</a></div></div>" +
         '<div class="ld-sum-actions"><button type="button" class="btn btn-ghost btn-sm" data-a="restart">' + ico("undo") + " " + t("Start again", "ابدأ من جديد") + "</button>" +
           '<a class="btn btn-ghost btn-sm" href="#/">' + t("Try another sector", "جرّب قطاعًا آخر") + "</a></div>" +

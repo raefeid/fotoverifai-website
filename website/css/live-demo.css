@@ -33,7 +33,7 @@ html[lang="ar"] .ld-label { letter-spacing: 0; font-size: 13px; }
 .ld-home { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--subtle); white-space: nowrap; }
 html[lang="ar"] .ld-home { letter-spacing: 0; font-size: 14px; }
 .ld-home:hover { color: var(--ink); }
-.ld-levels { display: flex; align-items: center; gap: 4px; }
+.ld-levels { display: flex; align-items: center; gap: 10px; }
 .ld-level { display: flex; align-items: center; gap: 9px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid transparent; line-height: 1.2; transition: background .2s, border-color .2s; }
 [dir="rtl"] .ld-level { padding: 6px 8px 6px 12px; }
 .ld-level:hover { border-color: var(--line-strong); }
@@ -45,7 +45,6 @@ html[lang="ar"] .ld-home { letter-spacing: 0; font-size: 14px; }
 .ld-level.is-on { background: var(--navy); color: #fff; }
 .ld-level.is-on small { color: rgba(255,255,255,.7); }
 .ld-level.is-on .n { background: var(--green); border-color: var(--green); color: var(--navy-900); }
-.ld-level-arrow { color: var(--subtle); font-size: 14px; }
 .ld-controls { margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .ld-sector select { height: 36px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); padding-inline: 12px; font-size: 14px; font-weight: 600; max-width: 170px; }
 .ld-switch { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding-inline: 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
@@ -213,7 +212,7 @@ button.ld-frow:hover { background: var(--surface-2); }
 .ld-end-col h3 { font-size: 16px; line-height: 1.35; letter-spacing: 0; }
 .ld-end-col ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
 .ld-end-col li { display: flex; gap: 10px; font-size: 15px; line-height: 1.45; }
-.ld-end-col li .ld-ico { margin-top: 2px; color: var(--green-600); }
+.ld-end-col li::before { content: ""; flex: none; width: 6px; height: 6px; margin-top: .6em; border-radius: 50%; background: var(--green-600); }
 .ld-end-col.is-next { background: var(--navy); border-color: var(--navy); color: #fff; }
 .ld-end-col.is-next li .ld-ico { color: var(--green); }
 .ld-end-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
@@ -596,7 +595,6 @@ html[lang="ar"] .ld-audit h4 { letter-spacing: 0; font-size: 13.5px; }
   .ld-levels { width: 100%; gap: 6px; }
   .ld-level, [dir="rtl"] .ld-level { flex: 1; flex-direction: column; gap: 3px; padding: 6px 4px; border-radius: 12px; text-align: center; }
   .ld-level b { font-size: 12.5px; }
-  .ld-level-arrow { display: none; }
   .ld-controls { width: 100%; }
   .ld-sector { flex: 1; }
   .ld-sector select { width: 100%; max-width: none; }
@@ -626,3 +624,6 @@ html[lang="ar"] .ld-audit h4 { letter-spacing: 0; font-size: 13.5px; }
 @media (prefers-reduced-motion: reduce) {
   .ld *, .ld *::before, .ld *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* A call to action inside a note sits on its own line under the message */
+.ld-note .btn { display: flex; width: fit-content; margin-top: 10px; }

@@ -40,7 +40,7 @@
       d.f.forEach(function(f,j){
         if(!f[2])return;
         var r=rows[j],ax=d.x+(d.side==='r'?208:0),ay=d.y+r.offsetTop+r.offsetHeight/2;
-        var dx=ax-H0.x,dy=ay-H0.y,L=Math.hypot(dx,dy),ex=H0.x+dx/L*68,ey=H0.y+dy/L*68,mx=(ax+ex)/2;
+        var dx=ax-H0.x,dy=ay-H0.y,L=Math.hypot(dx,dy),ex=H0.x+dx/L*83,ey=H0.y+dy/L*83,mx=(ax+ex)/2;
         var p=document.createElementNS(NS,'path');
         p.setAttribute('d','M'+ax+' '+ay+' C'+mx+' '+ay+' '+mx+' '+ey+' '+ex+' '+ey);
         p.setAttribute('pathLength','1');p.setAttribute('class','ln');p.style.setProperty('--ld',(n*.1)+'s');

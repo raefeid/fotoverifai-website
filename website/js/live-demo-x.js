@@ -9,7 +9,6 @@
   var t = A.t, isAr = A.isAr, esc = A.esc, ico = A.ico, cnt = A.cnt;
   var T = D.TEMPLATE;
   function st() { return A.st("x"); }
-  function arrow() { return isAr ? "←" : "→"; }
 
   /* ---------- Pieces shared with the other levels ---------- */
   var H = A.h = {
@@ -29,9 +28,9 @@
     endCard: function (o) {
       return '<div class="ld-end"><div class="ld-end-head"><span class="ld-eyebrow">' + o.eyebrow + "</span><h2>" + o.title + "</h2><p>" + o.text + "</p></div>" +
         '<div class="ld-end-cols"><div class="ld-end-col"><h3>' + o.usedTitle + "</h3><ul>" + o.used.map(function (x) { return "<li>" + ico("check") + "<span>" + x + "</span></li>"; }).join("") + "</ul></div>" +
-        '<div class="ld-end-col is-next"><h3>' + o.nextTitle + "</h3><ul>" + o.next.map(function (x) { return "<li>" + ico("arrow") + "<span>" + x + "</span></li>"; }).join("") + "</ul></div></div>" +
-        '<div class="ld-end-cta"><button type="button" class="btn btn-primary" data-a="level" data-to="' + o.to + '">' + o.cta + " " + ico("arrow") + "</button>" +
-        '<a class="link-arrow" href="pricing.html">' + t("See plans and pricing", "الباقات والأسعار") + " " + arrow() + "</a></div></div>";
+        '<div class="ld-end-col is-next"><h3>' + o.nextTitle + "</h3><ul>" + o.next.map(function (x) { return "<li><span>" + x + "</span></li>"; }).join("") + "</ul></div></div>" +
+        '<div class="ld-end-cta"><button type="button" class="btn btn-primary" data-a="level" data-to="' + o.to + '">' + o.cta + "</button>" +
+        '<a class="btn btn-ghost" href="pricing.html">' + t("See plans and pricing", "الباقات والأسعار") + "</a></div></div>";
     }
   };
 
@@ -65,7 +64,7 @@
     } else if (!state.read[doc.id]) {
       right = H.phead(t("Read this document", "اقرأ هذا المستند"),
           t("One click reads every field on the page, in Arabic and English, and returns it as data your systems can use.", "بنقرة واحدة تُقرأ جميع حقول الصفحة بالعربية والإنجليزية وتعود بيانات جاهزة لأنظمتك.")) +
-        '<div class="ld-actions"><button type="button" class="btn btn-primary" data-a="read">' + t("Read this document", "اقرأ هذا المستند") + " " + ico("arrow") + "</button></div>" +
+        '<div class="ld-actions"><button type="button" class="btn btn-primary" data-a="read">' + t("Read this document", "اقرأ هذا المستند") + "</button></div>" +
         H.note(t("This is one of the ", "هذا أحد مستندات ملف ") + (isAr ? "«" + s.tx.label + "»" : s.tx.label.toLowerCase() + " file's") + t(" documents. Pick another one above the page to read it too.", ". اختر مستندًا آخر من أعلى الصفحة لقراءته أيضًا."));
     } else {
       right = resultPanel("x", doc, true) +
@@ -197,7 +196,7 @@
         '<div class="ld-slots">' + slots + "</div>" +
         (u.msg === "tpl-4" ? H.note(t("The demo template stops at three fields. The product has no limit.", "قالب العرض يقتصر على ثلاثة حقول، أما المنتج فلا حدّ فيه."))
           : '<button type="button" class="ld-linkbtn" data-a="tpl-more">+ ' + t("Add a fourth field", "إضافة حقل رابع") + "</button>") +
-        '<div class="ld-actions"><button type="button" class="btn btn-primary btn-sm" data-a="tpl-test"' + (filled === 3 ? "" : " disabled") + ">" + t("Test on two more bills", "اختبر على فاتورتين أخريين") + " " + ico("arrow") + "</button>" +
+        '<div class="ld-actions"><button type="button" class="btn btn-primary btn-sm" data-a="tpl-test"' + (filled === 3 ? "" : " disabled") + ">" + t("Test on two more bills", "اختبر على فاتورتين أخريين") + "</button>" +
           '<button type="button" class="btn btn-ghost btn-sm" data-a="tpl-show">' + t("Show me", "أرني") + "</button></div>" +
         H.note(t("Tip: try the customer name (in Arabic), the bill date and the amount due.", "اقتراح: جرّب اسم العميل (بالعربية) وتاريخ الفاتورة والمبلغ المستحق."));
     }
@@ -278,7 +277,7 @@
       "</div>" +
       (u.msg === "up-big" ? H.note(t("That file is larger than " + MAX_MB + " MB. Try a smaller scan or a photo.", "حجم الملف يتجاوز " + MAX_MB + " ميغابايت. جرّب نسخة أصغر أو صورة."), "warn") : "") +
       (u.msg === "up-type" ? H.note(t("Please choose a PDF, JPG or PNG file.", "يرجى اختيار ملف بصيغة PDF أو JPG أو PNG."), "warn") : "") +
-      (u.msg === "up-limit" ? H.note(t("You have used your " + UPLOAD_LIMIT + " uploads. Book a demo and we will run as many of your documents as you like.", "استخدمت المستندات الـ " + UPLOAD_LIMIT + " المتاحة. احجز عرضًا توضيحيًا لنشغّل ما تشاء من مستنداتك.") + ' <a class="link-arrow" href="request-demo.html?sector=' + encodeURIComponent(A.sec().requestSector) + '">' + t("Request a demo", "اطلب عرضًا توضيحيًا") + "</a>", "warn") : "") +
+      (u.msg === "up-limit" ? H.note(t("You have used your " + UPLOAD_LIMIT + " uploads. Book a demo and we will run as many of your documents as you like.", "استخدمت المستندات الـ " + UPLOAD_LIMIT + " المتاحة. احجز عرضًا توضيحيًا لنشغّل ما تشاء من مستنداتك.") + ' <a class="btn btn-primary btn-sm" href="request-demo.html?sector=' + encodeURIComponent(A.sec().requestSector) + '">' + t("Request a Demo", "اطلب عرضًا توضيحيًا") + "</a>", "warn") : "") +
       '<p class="ld-privacy">' + ico("lock") + "<span>" + t("Your file is used only to show you this result. It is deleted automatically after 24 hours and is never used to train our models. ", "يُستخدم ملفك لعرض هذه النتيجة فقط، ويُحذف تلقائيًا بعد 24 ساعة، ولا يُستخدم أبدًا في تدريب نماذجنا. ") + "<em>" + left + "</em></span></p>" +
       H.proto(t("The privacy line above is proposed wording for the live demo. In this prototype your file is only previewed and never leaves your browser.", "السطر أعلاه صياغة مقترحة للعرض الحي. في هذا النموذج الأولي يُعرض ملفك للمعاينة فقط ولا يغادر متصفحك.")) +
       '<div class="ld-gallery"><div class="ld-ghead"><h3>' + t("Trained document types", "أنواع المستندات المدرَّبة") + "</h3>" +
@@ -293,10 +292,9 @@
     var reading = A.ui.busy === "sample";
     var left = '<div class="ld-viewer"><div class="ld-paperwrap">' + (reading ? '<div class="ld-scanline"></div>' : "") + A.paper(doc, {}) + '</div><div class="ld-filecap ltr">▤ ' + doc.file + "</div></div>";
     var right = (reading ? H.phead(t("Recognising the document…", "جارٍ التعرّف على المستند…")) + H.skeleton(6) : resultPanel("xs", doc, false)) +
-      '<div class="ld-actions"><button type="button" class="btn btn-ghost btn-sm" data-a="g-back">' + arrowBack() + " " + t("Back to the document types", "العودة إلى أنواع المستندات") + "</button></div>";
+      '<div class="ld-actions"><button type="button" class="btn btn-ghost btn-sm" data-a="g-back">' + t("Back to the document types", "العودة إلى أنواع المستندات") + "</button></div>";
     return H.grid(left, right);
   }
-  function arrowBack() { return isAr ? "→" : "←"; }
   function uploadView() {
     var u = A.ui, up = u.up, sel = u.gsel ? gType(u.gsel) : gType("g0");
     var left = '<div class="ld-viewer"><div class="ld-paperwrap ld-upprev">' + (u.busy === "recog" ? '<div class="ld-scanline"></div>' : "") +
@@ -321,7 +319,7 @@
         body = H.phead(t("Recognised as ", "صُنّف على أنه: ") + sel.name, null, H.chips([[t("Confidence 98.2%", "الثقة 98.2%"), "ok"], [D.COUNTRIES[sel.country] + " · " + D.CATEGORIES[sel.cat]]])) +
           '<div class="ld-fields">' + H.fhead() + TYPICAL[sel.cat].map(function (name) { return '<div class="ld-frow is-ghost"><span class="k">' + name + '</span><span class="v"><i></i></span><span class="ld-conf">··</span></div>'; }).join("") + "</div>" +
           H.note(t("In the live demo each value of your document appears here, highlighted on the page, with JSON and Excel export.", "في العرض الحي تظهر هنا كل قيمة من مستندك مع إبرازها على الصفحة، مع التصدير بصيغتي JSON وExcel.")) +
-          '<div class="ld-actions"><button type="button" class="btn btn-ghost btn-sm" data-a="g-back">' + arrowBack() + " " + t("Back to the document types", "العودة إلى أنواع المستندات") + "</button></div>";
+          '<div class="ld-actions"><button type="button" class="btn btn-ghost btn-sm" data-a="g-back">' + t("Back to the document types", "العودة إلى أنواع المستندات") + "</button></div>";
       }
       right = H.proto(t("The engine is not connected, so your file was not read and never left your browser. Use the switch to preview both outcomes.", "المحرّك غير متصل، لذا لم يُقرأ ملفك ولم يغادر متصفحك. استخدم المفتاح لمعاينة النتيجتين.")) + sw + body;
     }
